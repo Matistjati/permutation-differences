@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ModularGame.insertion_certificate",
+    "ModularGame.forced_completion",
+    "ModularGame.random_insertion_work",
+    "ModularGame.ordered_sums",
+    "ModularGame.witness_count"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

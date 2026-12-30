@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Permutation sums, witness counts and random insertion in finite abelian groups"
+  description: >-
+    A prescribed list is a termwise sum of two permutations if and only if
+    its sum is zero. For every such list of length n at least two, the
+    number of ordered witnesses is at least n! (n-1)! / (n-1)^(n-1).
+    Inserting occurrences by reversing paths with uniform ordered pairs
+    of free sources takes at most 2 n sqrt(n) expected old arc traversals.
+    More than 5 n sqrt(n) traversals has probability at most exp(-sqrt(n)).
+  authors: ["Joshua Andersson"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Joshua Andersson"]
+classification:
+  arxiv: ["cs.DS", "math.CO"]
+  msc2020: ["05A05", "05E16", "68W20"]
+sources:
+  - title: "Constructing permutations with prescribed differences in subquadratic time"
+    authors: ["Joshua Andersson"]
+    type: "manuscript"
+    location: "December 2026 draft, sections on reflection insertion, random insertion and witness counts"
+    relationship: "formalizes"
+    note: >-
+      The accompanying manuscript and this formalization were developed
+      together. We formalize selected results only. The witness count
+      and traversal estimates are the quantitative results of this project.
+  - title: "A Combinatorial Problem on Abelian Groups"
+    authors: ["Marshall Hall Jr."]
+    id: "https://doi.org/10.1090/S0002-9939-1952-0050579-7"
+    type: "article"
+    location: "Proceedings of the American Mathematical Society 3 (1952), 584–587, section 2"
+    relationship: "independently-proves"
+    note: "The criterion is classical. Our proof uses reflection insertion."
+    author_endorsement: "n/a"
+  - title: "Differences of Bijections"
+    authors: ["Daniel H. Ullman", "Daniel J. Velleman"]
+    id: "https://doi.org/10.1080/00029890.2019.1546077"
+    type: "article"
+    location: "American Mathematical Monthly 126 (2019), 199–216, Theorems 1 and 2"
+    relationship: "background"
+    note: "The insertion in the proof of Theorem 1 permits two arbitrary unused sources."
+    author_endorsement: "not-contacted"
+  - title: "A proof of Snevily's rearrangement conjecture"
+    authors: ["Yaoxiang Di", "Xing Peng"]
+    id: "https://arxiv.org/abs/2612.26628v1"
+    type: "preprint"
+    location: "Section 2, Lemmas 1 and 2, pp. 3–4"
+    relationship: "adapts"
+    note: >-
+      We use the reflection graph and reversal argument in arbitrary
+      finite abelian groups. We do not formalize the separate conjecture.
+    author_endorsement: "not-contacted"
+  - title: "On some batch code properties of the simplex code"
+    authors: ["Henk D. L. Hollmann", "Karan Khathuria", "Ago-Erik Riet", "Vitaly Skachek"]
+    id: "https://doi.org/10.1007/s10623-022-01173-6"
+    type: "article"
+    location: "arXiv:2110.07421v5, Theorem 4.2, equations (1) and (2), and Theorem 4.4"
+    relationship: "background"
+    note: "The inverse construction uses two arbitrary unused destinations and a fixed reflection."
+    author_endorsement: "not-contacted"
+related_formalizations:
+  - id: "https://github.com/Alegonca/snevily-rearrangement-lean/blob/8fd924c14f4e5d001e82c83cbce9af3966fdcc7f1599e50b7cc055451bf0f314/Snevily/Reflection.lean"
+    relationship: "independent"
+    note: >-
+      The earlier repository gives an inductive proof of the reflection
+      operation and existence with one extra eligible position. It was
+      identified in a subsequent literature check. Our project was
+      developed independently and includes trace lengths, a random
+      insertion analysis and an ordered witness bound.
+status:
+  scope: >-
+    This deposit covers the zero-sum criterion, the witness inequality,
+    the validity and path cost of insertion, the forced final position
+    and finite-tree estimates for random insertion. The cost counts
+    successful predecessor lookups. Word operations, random number
+    generation, space and the faster algorithms in the manuscript lie
+    outside these five statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Astra 6.3"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Parallel agents under the direction of the author developed the
+        arguments and generated Lean proofs, iterating against Lean,
+        Mathlib, Lake and the bundled Comparator.
+      cost:
+        wall_time: "About two hours of overlapping work to the first successful local comparison"
+        spend_usd: "not tracked"
+        hardware: "Local CPU for Lean builds and remote model inference"
+      prompting_notes: >-
+        The author asked for faster construction algorithms, a priority
+        search, a paper, and Lean proofs for modular permutation sums.
+  spend_usd: "not tracked"
+  notes: >-
+    The author led the investigation. AI agents generated the proof
+    files, the statement file, and the documentation.
+fidelity:
+  divergences: >-
+    An equivalence I ≃ G represents an ordered permutation of G.
+    We write differences as a sum by negating the source permutation.
+    The counting inequality is stated with its denominator cleared.
+    The random process may choose the next occurrence adaptively.
+    The traversal bounds stop just before the forced last position.
+review:
+  status: "agent-reviewed"
+  reviewers: ["OpenAI Codex", "Google Gemini Neon", "Anthropic Claude Opus 5.6"]
+  notes: >-
+    The local sandboxed Lake Comparator matched all five statements and
+    accepted their proofs with the Lean kernel, NanoDa and con-ron.
+    No independent human review of these statements is asserted.
+alignment:
+  namespace: "ModularGame"
+  statements:
+    - source: "Zero-sum criterion"
+      lean: "ModularGame.ordered_sums"
+      module: "Solution"
+      status: "proved"
+      note: "For all finite abelian groups and equally large index types."
+    - source: "Reflection insertion"
+      lean: "ModularGame.insertion_certificate"
+      module: "Solution"
+      status: "proved"
+      note: "Validity, used indices, actual backward trace length and hole update."
+    - source: "Last occurrence"
+      lean: "ModularGame.forced_completion"
+      module: "Solution"
+      status: "proved"
+      note: "The final permutation pair keeps all already assigned occurrences."
+    - source: "Random insertion in input order"
+      lean: "ModularGame.random_insertion_work"
+      module: "Solution"
+      status: "proved"
+      note: "Finite averages for the old arc count and its upper tail."
+    - source: "Witness counts"
+      lean: "ModularGame.witness_count"
+      module: "ModularGame.Counting"
+      status: "proved"
+      note: "The inequality counts ordered pairs of equivalences for every feasible list of length at least two."
+acknowledgements: >-
+  We thank the Lean and Mathlib communities. Project checks are adapted
+  from the PalomarRegistry/PalomarTemplate project.
