@@ -2,9 +2,15 @@
 
 This repository accompanies the paper *Constructing permutations with prescribed differences in subquadratic time* and contains
 
-* a small standalone Lean project for five selected statements, at the repository root and described below,
+* the full Lean library in [lean](lean/README.md), with an [index of the numbered statements](lean/COVERAGE.md) in the paper,
 * the C++ programs and all tests in [code](code/CODE.md),
-* guides to the full Lean library in [lean-guides](lean-guides/README.md), including the [index of numbered statements](lean-guides/COVERAGE.md). The library itself is in `anc/lean/` of the paper's Hexagon submission.
+* a small standalone Lean project for five selected statements, at the repository root and described below.
+
+The library in `lean/` is a separate Lake project. Run its build commands from that directory. The ancillary files of the paper contain the same Lean files, most of them packed in `anc/lean/bundles` and recreated by `restore.py`.
+
+The root script `scripts/check-lean-sources.py` checks the source rules of the Palomar registry. It passes for the small project alone, but reports the files in `lean/`, which do not use Lean's `module` header.
+
+## The small project
 
 [Challenge.lean](Challenge.lean) gives five statements with enough definitions to read them independently. [Solution.lean](Solution.lean) exposes the proofs, including the counting result from [ModularGame/Counting.lean](ModularGame/Counting.lean). The companion paper is *Constructing permutations with prescribed differences in subquadratic time*.
 
