@@ -1,6 +1,6 @@
 # Permutation sums, witness counts and random insertion
 
-This repository accompanies the paper *Constructing permutations with prescribed differences in subquadratic time* and contains
+This repository accompanies the paper [*Constructing permutations with prescribed differences in subquadratic time*](https://hexagonmath.org/abs/2612.12223v1) (hexagon:2612.12223) and contains
 
 * the full Lean library in [lean](lean/README.md), with an [index of the numbered statements](lean/COVERAGE.md) in the paper,
 * the C++ programs and all tests in [code](code/CODE.md),
